@@ -1,42 +1,47 @@
 # Projects shown on the home page and /projects/.
-# Set `url` when a project has a public page; until then the button asks for early access by email.
+# Set `url` when a project has a public page; until then the row links to an early-access email.
 - name: OmniEars
-  color: "#7c5cff"
-  icon: fa-microphone-alt
   tagline: Local-first dictation and meeting notes
-  description: >-
-    Hold a key anywhere, speak, and clean text appears. It runs on your machine, knows the
-    names in your code, and takes meeting notes without a bot joining the call.
   status: Private beta
   platforms: macOS · Linux
   url:
+- name: BetterType
+  tagline: Offline keyboard for Indian languages
+  status: Launching soon
+  platforms: Android
+  url:
 - name: Perqlet
-  color: "#14b8a6"
-  icon: fa-wallet
   tagline: See where your money goes
-  description: >-
-    A free, private app that tracks your spending and tells you which Indian credit card
-    earns the most on each purchase. Your data stays on your phone.
+  status: In development
+  platforms: iOS
+  url:
+- name: TreakGoals
+  tagline: Train for a trek together with friends
+  status: Friends beta
+  platforms: Mobile
+  url:
+- name: Absolute Pitch
+  tagline: A screen-free toy that builds perfect pitch
+  status: Web demo
+  platforms: Web
+  url: https://pitch.kpalash.com
+- name: Barik
+  tagline: Offline Downloads organizer and disk cleaner
+  status: In development
+  platforms: Desktop
+  url:
+- name: BetterFitbit
+  tagline: Voice running coach for any heart-rate sensor
   status: In development
   platforms: iOS
   url:
 - name: AreKidhar
-  color: "#f59e0b"
-  icon: fa-map-marked-alt
   tagline: Learn a new place in five-minute games
-  description: >-
-    Before a trip, learn the roads, the detours and what every place is famous for,
-    well enough to explain it to a friend.
   status: Prototype
   platforms: Android
   url:
 - name: Finite
-  color: "#ef4466"
-  icon: fa-stream
   tagline: Social media without the endless feed
-  description: >-
-    Keep your follows, messages and search. Drop Reels, Shorts and the For You feed.
-    Free at its core, forever.
   status: Research
   platforms: Mobile
   url:
