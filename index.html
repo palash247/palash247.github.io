@@ -1,46 +1,33 @@
 ---
 layout: default
 ---
-
-<div class="home">
-  <h1 class="page-heading">Latest Posts</h1>
-
-  <ul class="post-list">
-    {% for post in paginator.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-        <h2>
-          <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-        </h2>
-        <p>{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
-      </li>
-    {% endfor %}
-  </ul>
-
-  {% if paginator.total_pages > 1 %}
-  <div class="pagination">
-    {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | relative_url }}">&laquo; Prev</a>
-    {% else %}
-      <span>&laquo; Prev</span>
-    {% endif %}
-
-    {% for page in (1..paginator.total_pages) %}
-      {% if page == paginator.page %}
-        <em>{{ page }}</em>
-      {% elsif page == 1 %}
-        <a href="{{ '/' | relative_url }}">{{ page }}</a>
-      {% else %}
-        <a href="{{ site.paginate_path | relative_url | replace: ':num', page }}">{{ page }}</a>
-      {% endif %}
-    {% endfor %}
-
-    {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | relative_url }}">Next &raquo;</a>
-    {% else %}
-      <span>Next &raquo;</span>
-    {% endif %}
+<section class="hero">
+  <h1 class="hero-name">Palash<br>Karmore</h1>
+  <div class="hero-grid">
+    <p class="hero-statement">
+      Software engineer. Building small apps.
+    </p>
   </div>
-  {% endif %}
-</div>
+</section>
 
+<section class="section">
+  <header class="section-head"><span class="num">A</span><h2>Projects</h2></header>
+  {% include projects.html %}
+</section>
+
+<section class="section">
+  <header class="section-head"><span class="num">B</span><h2>Activity</h2></header>
+  {% include contributions.html %}
+</section>
+
+<section class="section">
+  <header class="section-head"><span class="num">C</span><h2>Contact</h2></header>
+  <div class="contact">
+    <a class="contact-big" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <ul class="links">
+      <li><a href="https://github.com/{{ site.social.github }}">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.social.linkedin }}">LinkedIn ↗</a></li>
+      <li><a href="https://x.com/{{ site.social.x }}">X ↗</a></li>
+    </ul>
+  </div>
+</section>

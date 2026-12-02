@@ -1,0 +1,34 @@
+name: Refresh GitHub contributions
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # daily, 07:47 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/fetch_contributions.py palash247
+      - name: Commit if changed and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet _data/contributions.json; then
+            echo "No change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/contributions.json
+          git commit -m "Refresh GitHub contributions"
+          git push
+          # Pushes made with GITHUB_TOKEN may not start a Pages build, so request one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

@@ -1,0 +1,17 @@
+<ol class="projects">
+  {% for p in site.data.projects %}
+  <li class="project">
+    <a href="{% if p.url %}{{ p.url }}{% else %}mailto:{{ site.email }}?subject={{ p.name | uri_escape }}{% endif %}">
+      <span class="p-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <span class="p-name">{{ p.name }}</span>
+      <span class="p-body">
+        <span class="p-tagline">{{ p.tagline }}</span>
+      </span>
+      <span class="p-meta">
+        <span class="p-status">{{ p.status }}</span>
+        <span class="p-platforms">{{ p.platforms }}</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
