@@ -1,0 +1,14 @@
+{% assign c = site.data.contributions %}
+{% if c %}
+<div class="contrib">
+  <div class="contrib-stat">
+    <span class="big">{{ c.total_display | default: c.total }}</span>
+    <span class="small">contributions on <a href="https://github.com/{{ c.user }}">GitHub</a><br>in the last 12 months</span>
+  </div>
+  {% assign n = c.weeks | size %}
+  <svg class="contrib-graph" viewBox="0 0 {{ n | times: 12 }} 98" role="img" aria-label="{{ c.total_display | default: c.total }} GitHub contributions from {{ c.from }} to {{ c.to }}">
+    {% for m in c.months %}<text x="{{ m.week | times: 12 }}" y="8">{{ m.label }}</text>{% endfor %}
+    {% for w in c.weeks %}{% assign x = forloop.index0 | times: 12 %}{% for d in w %}{% assign wd = d.date | date: "%w" | plus: 0 %}<rect class="l{{ d.level }}" x="{{ x }}" y="{{ wd | times: 12 | plus: 14 }}" width="11" height="11"><title>{% if d.count == 0 %}No{% else %}{{ d.count }}{% endif %} contribution{% if d.count != 1 %}s{% endif %}, {{ d.date | date: "%b %-d" }}</title></rect>{% endfor %}{% endfor %}
+  </svg>
+</div>
+{% endif %}

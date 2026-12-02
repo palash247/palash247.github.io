@@ -1,7 +1,8 @@
-title: Palash Vishwas Karmore
-description: ""
+title: Palash Karmore
+description: "Software engineer. Building small apps."
+email: hello@kpalash.com
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://palashkarmore.com" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://kpalash.com" # the base hostname & protocol for your site, e.g. http://example.com
 
 # Build settings
 markdown: kramdown
@@ -25,6 +26,7 @@ sass:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - README.md
   - node_modules
   - vendor/bundle/
   - vendor/cache/
@@ -46,7 +48,7 @@ theme_settings:
 author:
   name: Palash Karmore
   photo: /assets/images/profile.jpg
-  bio: ""
+  bio: "Software engineer. Building small apps."
 
 # Social profiles
 social:
@@ -56,7 +58,7 @@ social:
 
 # Pagination
 paginate: 5
-paginate_path: "/page:num/"
+paginate_path: "/blog/page:num/"
 
 # Archives
 # jekyll-archives:

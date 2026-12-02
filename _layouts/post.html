@@ -2,16 +2,20 @@
 layout: default
 ---
 <article class="post">
-  <h1>{{ page.title }}</h1>
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-  {% if page.tags %}
-  <div class="post-tags">
-    Tags:
-    {% for tag in page.tags %}
-    <a href="{{ site.baseurl }}/tags/#{{ tag | slugify }}">{{ tag }}</a>
-    {% endfor %}
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% assign words = content | number_of_words %}<span>{{ words | divided_by: 200 | at_least: 1 }} min</span>
+      {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
+    </p>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
   </div>
-  {% endif %}
-  {{ content }}
+  <footer class="post-end">
+    <p>Thanks for reading. Questions or corrections: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    <p><a href="{{ '/blog/' | relative_url }}">More writing</a></p>
+  </footer>
   {% include disqus_comments.html %}
 </article>

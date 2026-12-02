@@ -13,9 +13,10 @@
     })(window, document, 'script', 'dataLayer', 'GTM-PCHWS4');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark-theme")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-    {% if page.layout == 'home' %}
+    {% if page.url == '/' %}
     {{ site.title }}
     {% elsif page.title %}
     {{ page.title }} - {{ site.title }}
@@ -24,33 +25,32 @@
     {% endif %}
   </title>
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
+    <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
   {% seo title=false %}
+  {% if page.use_math %}
   <script>
     MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\$$', '\$$']],
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
         processEscapes: true
-      },
-      svg: {
-        fontCache: 'global'
       }
     };
   </script>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
 </head>
 
-<body>
+<body id="top">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCHWS4" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <button id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
   {% include header.html %}
-  <main>
+  <main class="container">
     {{ content }}
   </main>
   {% include footer.html %}
@@ -61,16 +61,16 @@
     function setTheme(theme) {
       if (theme === 'system') {
         localStorage.removeItem('theme');
-        document.body.classList.toggle('dark-theme', prefersDarkScheme.matches);
+        document.documentElement.classList.toggle('dark-theme', prefersDarkScheme.matches);
       } else {
-        document.body.classList.toggle('dark-theme', theme === 'dark');
+        document.documentElement.classList.toggle('dark-theme', theme === 'dark');
         localStorage.setItem('theme', theme);
       }
       updateToggleButton(theme);
     }
 
     function updateToggleButton(theme) {
-      themeToggle.textContent = theme === 'dark' ? '☀️' : theme === 'light' ? '🌙' : '🖥️';
+      themeToggle.textContent = theme === 'system' ? 'auto' : theme;
       themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark'} mode`);
     }
 
@@ -80,7 +80,7 @@
       setTheme(newTheme);
     });
 
-    prefersDarkScheme.addListener((e) => {
+    prefersDarkScheme.addEventListener("change", () => {
       if (!localStorage.getItem('theme')) {
         setTheme('system');
       }
